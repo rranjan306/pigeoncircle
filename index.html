@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PigeonCircle — Premier Racing Pigeon Auctions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════
+   THEME VARIABLES
+═══════════════════════════════════════════ */
+:root {
+  --transition-theme: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+[data-theme="light"] {
+  --bg:          #f8f5f0;
+  --bg2:         #ffffff;
+  --bg3:         #f0ece4;
+  --bg4:         #e8e2d8;
+  --card:        #ffffff;
+  --card-hover:  #fdfcfa;
+  --border:      #e2dbd0;
+  --border2:     #ccc5b8;
+  --text:        #18160f;
+  --text-mid:    #4a4538;
+  --text-dim:    #857e72;
+  --green:       #2c5f3e;
+  --green2:      #3a7550;
+  --green3:      #4e9068;
+  --green-l:     #e6f0ea;
+  --green-xl:    #f1f7f3;
+  --amber:       #b8722a;
+  --amber-l:     #fdf2e5;
+  --red:         #b93028;
+  --red-l:       #fdecea;
+  --shadow-sm:   0 1px 4px rgba(24,22,15,0.06);
+  --shadow-md:   0 4px 24px rgba(24,22,15,0.09);
+  --shadow-lg:   0 16px 56px rgba(24,22,15,0.13);
+  --hero-overlay: linear-gradient(100deg, rgba(18,16,10,0.82) 0%, rgba(18,16,10,0.55) 55%, rgba(18,16,10,0.1) 100%);
+  --topbar-bg:   #2c5f3e;
+  --footer-bg:   #18160f;
+  --footer-text: rgba(255,255,255,0.55);
+}
+
+[data-theme="dark"] {
+  --bg:          #0e0f0b;
+  --bg2:         #141510;
+  --bg3:         #1b1d16;
+  --bg4:         #22241c;
+  --card:        #181a13;
+  --card-hover:  #1f2118;
+  --border:      rgba(255,255,255,0.08);
+  --border2:     rgba(255,255,255,0.14);
+  --text:        #ede9df;
+  --text-mid:    #a09a8e;
+  --text-dim:    #65625a;
+  --green:       #4db87a;
+  --green2:      #5ecc8c;
+  --green3:      #72de9f;
+  --green-l:     rgba(77,184,122,0.12);
+  --green-xl:    rgba(77,184,122,0.07);
+  --amber:       #d4923c;
+  --amber-l:     rgba(212,146,60,0.12);
+  --red:         #e05c52;
+  --red-l:       rgba(224,92,82,0.12);
+  --shadow-sm:   0 1px 4px rgba(0,0,0,0.3);
+  --shadow-md:   0 4px 24px rgba(0,0,0,0.45);
+  --shadow-lg:   0 16px 56px rgba(0,0,0,0.55);
+  --hero-overlay: linear-gradient(100deg, rgba(8,8,5,0.88) 0%, rgba(8,8,5,0.62) 55%, rgba(8,8,5,0.15) 100%);
+  --topbar-bg:   #0e0f0b;
+  --footer-bg:   #080905;
+  --footer-text: rgba(255,255,255,0.4);
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: var(--transition-theme);
+}
+
+/* ═══════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════ */
+.topbar {
+  background: var(--topbar-bg);
+  color: rgba(255,255,255,0.65);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 60px;
+  transition: var(--transition-theme);
+}
+.topbar-l { display:flex; gap:22px; }
+.topbar-l span { display:flex; align-items:center; gap:5px; }
+.topbar-r { display:flex; gap:18px; align-items: center; }
+.topbar-r a { color:rgba(255,255,255,0.55); text-decoration:none; transition:color .2s; }
+.topbar-r a:hover { color:#fff; }
+
+/* ═══════════════════════════════════════════
+   THEME TOGGLE
+═══════════════════════════════════════════ */
+.theme-toggle {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 3px 5px 3px 10px;
+  cursor: pointer;
+  transition: all .2s;
+  font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+}
+.theme-toggle:hover { background: rgba(255,255,255,0.18); }
+.toggle-knob {
+  width: 28px; height: 16px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px; position: relative;
+  flex-shrink: 0;
+}
+.toggle-knob::after {
+  content: '';
+  position: absolute; top: 2px; left: 2px;
+  width: 12px; height: 12px;
+  background: #fff; border-radius: 50%;
+  transition: transform .25s cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="dark"] .toggle-knob::after { transform: translateX(12px); }
+.toggle-label-light { opacity: 1; }
+.toggle-label-dark  { opacity: 0.4; }
+[data-theme="dark"] .toggle-label-light { opacity: 0.4; }
+[data-theme="dark"] .toggle-label-dark  { opacity: 1; }
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-theme);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 60px; height: 68px;
+}
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.logo-mark {
+  width: 38px; height: 38px; border-radius: 9px;
+  background: var(--green); display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem; transition: var(--transition-theme);
+  overflow: hidden;
+}
+.logo-mark img { width:100%; height:100%; object-fit:cover; border-radius:9px; }
+.logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--green); letter-spacing: -0.01em;
+  transition: var(--transition-theme);
+}
+.logo-text span { color: var(--amber); }
+
+.nav-links { display:flex; gap:2px; list-style:none; }
+.nav-links a {
+  color: var(--text-mid); text-decoration:none;
+  font-size: 0.84rem; font-weight: 500;
+  padding: 6px 13px; border-radius: 7px;
+  transition: all .2s; letter-spacing: 0.01em;
+}
+.nav-links a:hover { background: var(--green-xl); color: var(--green); }
+.nav-links a.active { background: var(--green-l); color: var(--green); font-weight:600; }
+
+.nav-r { display:flex; align-items:center; gap:10px; }
+.nav-cart {
+  position:relative; width:38px; height:38px;
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:1rem; transition: all .2s;
+}
+.nav-cart:hover { border-color:var(--green); background:var(--green-xl); }
+.cart-badge {
+  position:absolute; top:-5px; right:-5px;
+  background:var(--amber); color:#fff;
+  width:17px; height:17px; border-radius:50%;
+  font-size:0.6rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+.btn-ghost-nav {
+  border:1px solid var(--border2); background:transparent; color:var(--text-mid);
+  padding:8px 17px; border-radius:8px;
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:0.83rem; font-weight:500;
+  cursor:pointer; transition:all .2s;
+}
+.btn-ghost-nav:hover { border-color:var(--green); color:var(--green); background:var(--green-xl); }
+.btn-primary-nav {
+  background:var(--green); color:#fff; border:none;
+  padding:9px 20px; border-radius:8px;
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:0.83rem; font-weight:600;
+  cursor:pointer; transition:all .2s;
+}
+.btn-primary-nav:hover { background:var(--green2); box-shadow:0 4px 16px rgba(46,100,65,0.35); transform:translateY(-1px); }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1640793202113-93eb9a57915c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover;
+  background-position: center 30%;
+  transform: scale(1.04);
+  animation: heroZoom 18s ease-in-out infinite alternate;
+  filter: brightness(0.92) saturate(1.1);
+}
+@keyframes heroZoom {
+  from { transform: scale(1.04) translateX(0); }
+  to   { transform: scale(1.1)  translateX(-1%); }
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: var(--hero-overlay);
+  transition: var(--transition-theme);
+}
+
+/* grain texture */
+.hero-grain {
+  position: absolute; inset: 0; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 60px;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(77,184,122,0.18);
+  border: 1px solid rgba(77,184,122,0.35);
+  color: #7de8a8;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 20px;
+  width: fit-content; margin-bottom: 26px;
+  backdrop-filter: blur(8px);
+  animation: fadeUp .7s ease both;
+}
+.live-dot {
+  width: 7px; height: 7px; background: #4dde88; border-radius: 50%;
+  animation: pulse 1.4s infinite;
+  box-shadow: 0 0 0 0 rgba(77,222,136,0.5);
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(77,222,136,0.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(77,222,136,0); }
+  100% { box-shadow: 0 0 0 0 rgba(77,222,136,0); }
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  font-weight: 700; line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 22px;
+  animation: fadeUp .7s .1s ease both;
+}
+.hero-title em { font-style: italic; color: #7de8a8; }
+
+.hero-sub {
+  color: rgba(255,255,255,0.7);
+  font-size: 1.05rem; line-height: 1.72;
+  max-width: 520px; margin-bottom: 40px;
+  font-weight: 300;
+  animation: fadeUp .7s .2s ease both;
+}
+
+.hero-cta {
+  display: flex; gap: 14px; align-items: center;
+  margin-bottom: 60px;
+  animation: fadeUp .7s .3s ease both;
+}
+
+.btn-hero-primary {
+  background: var(--green); color: #fff; border: none;
+  padding: 15px 34px; border-radius: 9px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; transition: all .25s; letter-spacing: 0.01em;
+}
+.btn-hero-primary:hover {
+  background: var(--green2);
+  box-shadow: 0 8px 30px rgba(46,100,65,0.45);
+  transform: translateY(-2px);
+}
+.btn-hero-ghost {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 15px 30px; border-radius: 9px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: all .2s;
+}
+.btn-hero-ghost:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.5); }
+
+.hero-stats {
+  display: flex; gap: 0;
+  animation: fadeUp .7s .4s ease both;
+}
+.hstat {
+  padding: 20px 36px;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.hstat:first-child { border-radius: 12px 0 0 12px; }
+.hstat:last-child  { border-radius: 0 12px 12px 0; border-left: none; }
+.hstat + .hstat { border-left: none; }
+.hstat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 700;
+  color: #7de8a8; line-height: 1;
+}
+.hstat-l {
+  font-size: 0.72rem; font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;
+}
+
+/* scroll indicator */
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 60px; z-index: 2;
+  display: flex; align-items: center; gap: 10px;
+  color: rgba(255,255,255,0.4); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  animation: fadeUp .7s .6s ease both;
+}
+.scroll-line {
+  width: 48px; height: 1px; background: rgba(255,255,255,0.25);
+  position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.7);
+  animation: scrollSlide 2s ease-in-out infinite;
+}
+@keyframes scrollSlide {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* hero featured lot floating card */
+.hero-lot-float {
+  position: absolute; right: 60px; bottom: 50px; z-index: 3;
+  width: 320px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  animation: fadeUp .7s .5s ease both;
+}
+.hlf-img {
+  height: 160px;
+  background-image: url('https://images.unsplash.com/photo-1679243984878-b836be465a37?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover; background-position: center top;
+  position: relative;
+}
+.hlf-img-overlay { position:absolute;inset:0; background:linear-gradient(to top, rgba(0,0,0,0.6), transparent 60%); }
+.hlf-badges {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; justify-content: space-between;
+}
+.hbadge {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 4px 9px; border-radius: 4px;
+}
+.hbadge-feat { background: var(--amber); color: #fff; }
+.hbadge-live {
+  background: rgba(224,92,82,0.25); color: #ff8f87;
+  border: 1px solid rgba(224,92,82,0.4);
+  display:flex;align-items:center;gap:5px;
+}
+.hbadge-live::before { content:'';width:5px;height:5px;background:#e05c52;border-radius:50%;animation:pulse 1s infinite; }
+.hlf-body { padding: 16px; }
+.hlf-id { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:rgba(255,255,255,0.45); margin-bottom:3px; }
+.hlf-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:700; color:#fff; margin-bottom:3px; }
+.hlf-desc { font-size:0.75rem; color:rgba(255,255,255,0.55); line-height:1.4; margin-bottom:14px; }
+.hlf-meta { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.hlf-box { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.1); border-radius:7px; padding:8px 12px; }
+.hlf-lbl { font-size:0.6rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:rgba(255,255,255,0.35); margin-bottom:2px; }
+.hlf-val { font-family:'JetBrains Mono',monospace; font-size:0.95rem; color:#7de8a8; }
+.hlf-countdown { display:flex; gap:5px; margin-bottom:12px; }
+.hlf-cd { flex:1; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:7px 4px; text-align:center; }
+.hlf-cdn { font-family:'JetBrains Mono',monospace; font-size:1.05rem; color:#fff; display:block; }
+.hlf-cdl { font-size:0.55rem; text-transform:uppercase; letter-spacing:.05em; color:rgba(255,255,255,0.3); }
+.hlf-bid-row { display:flex; gap:7px; }
+.hlf-inp {
+  flex:1; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18);
+  border-radius:7px; padding:9px 12px;
+  font-family:'JetBrains Mono',monospace; font-size:0.83rem; color:#fff; outline:none;
+  transition: border .2s;
+}
+.hlf-inp:focus { border-color:rgba(77,184,122,0.6); }
+.hlf-inp::placeholder { color:rgba(255,255,255,0.3); }
+.hlf-bid-btn {
+  background:var(--green); color:#fff; border:none;
+  padding:9px 14px; border-radius:7px;
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:0.78rem; font-weight:700;
+  cursor:pointer; transition:all .2s; white-space:nowrap;
+}
+.hlf-bid-btn:hover { background:var(--green2); transform:translateY(-1px); }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════ */
+.section { padding: 88px 60px; background: var(--bg); transition: var(--transition-theme); }
+.section.alt { background: var(--bg2); }
+
+.sec-hd { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:48px; }
+.sec-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.1rem; font-weight:700; color:var(--text);
+  transition: var(--transition-theme);
+}
+.sec-title em { font-style:italic; color:var(--green); transition:var(--transition-theme); }
+.sec-sub { font-size:0.85rem; color:var(--text-dim); margin-top:5px; }
+.sec-all {
+  font-size:0.78rem; font-weight:700; color:var(--green); text-decoration:none;
+  letter-spacing:.06em; text-transform:uppercase;
+  display:flex; align-items:center; gap:5px; transition: gap .2s;
+}
+.sec-all:hover { gap:9px; }
+
+/* ═══════════════════════════════════════════
+   AUCTION CARDS
+═══════════════════════════════════════════ */
+.auctions-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+
+.acard {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; overflow:hidden;
+  transition:all .3s, background .35s, border-color .35s;
+  cursor:pointer; box-shadow:var(--shadow-sm);
+  position:relative;
+}
+.acard:hover { border-color:var(--green3); transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+
+.acard-img {
+  height:200px; position:relative; overflow:hidden;
+}
+.acard-img img { width:100%;height:100%;object-fit:cover; transition:transform .5s ease; }
+.acard:hover .acard-img img { transform:scale(1.06); }
+.acard-img-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5) 0%,transparent 55%); }
+
+.acard-rank {
+  position:absolute; top:11px; left:11px; z-index:2;
+  font-family:'JetBrains Mono',monospace; font-size:0.63rem; font-weight:500;
+  background:rgba(255,255,255,0.9); color:var(--green); border-radius:4px;
+  padding:3px 8px; letter-spacing:.05em;
+}
+.acard-timer {
+  position:absolute; bottom:11px; right:11px; z-index:2;
+  font-size:0.65rem; font-weight:600;
+  background:rgba(0,0,0,0.6); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.85); padding:3px 9px; border-radius:5px;
+}
+.acard-timer.urgent { color:#ff8f87; border-color:rgba(224,92,82,0.4); }
+
+.acard-body { padding:16px; }
+.acard-id { font-family:'JetBrains Mono',monospace; font-size:0.63rem; color:var(--text-dim); margin-bottom:4px; transition:var(--transition-theme); }
+.acard-name { font-size:0.88rem; font-weight:600; color:var(--text); margin-bottom:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:var(--transition-theme); }
+.acard-foot { display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border); transition:var(--transition-theme); }
+.acard-price-lbl { font-size:0.63rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--text-dim); transition:var(--transition-theme); }
+.acard-price { font-family:'JetBrains Mono',monospace; font-size:1.05rem; color:var(--green); margin-top:2px; transition:var(--transition-theme); }
+.acard-bids { font-size:0.7rem; color:var(--text-dim); text-align:right; transition:var(--transition-theme); }
+.acard-bids strong { color:var(--text-mid); font-family:'JetBrains Mono',monospace; font-size:0.85rem; }
+.acard-btn {
+  width:100%; margin-top:12px; padding:9px;
+  border:1.5px solid var(--green); background:var(--green-xl); color:var(--green);
+  border-radius:8px; font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+  cursor:pointer; transition:all .2s;
+}
+.acard-btn:hover { background:var(--green); color:#fff; }
+
+/* ═══════════════════════════════════════════
+   PIGEON IMAGE SECTION (between auctions & sellers)
+═══════════════════════════════════════════ */
+.pigeon-showcase {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 500px; overflow: hidden;
+  position: relative;
+}
+.ps-img {
+  position: relative; overflow: hidden;
+}
+.ps-img img {
+  width:100%; height:100%; object-fit:cover;
+  display:block;
+  transition: transform .6s ease;
+}
+.ps-img:hover img { transform: scale(1.04); }
+.ps-img::after {
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to right, transparent 60%, var(--bg2) 100%);
+  transition:var(--transition-theme);
+}
+.ps-content {
+  background:var(--bg2);
+  display:flex; flex-direction:column; justify-content:center;
+  padding: 72px 60px;
+  transition: var(--transition-theme);
+}
+.ps-tag {
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--green-l); color:var(--green);
+  font-size:0.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  padding:5px 12px; border-radius:20px; width:fit-content; margin-bottom:22px;
+  border:1px solid rgba(46,100,65,0.15); transition:var(--transition-theme);
+}
+.ps-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem; font-weight:700; color:var(--text);
+  line-height:1.1; margin-bottom:18px;
+  transition:var(--transition-theme);
+}
+.ps-title em { font-style:italic; color:var(--green); transition:var(--transition-theme); }
+.ps-desc {
+  font-size:0.9rem; color:var(--text-mid); line-height:1.75;
+  margin-bottom:32px; font-weight:300; transition:var(--transition-theme);
+}
+.ps-feats { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+.ps-feat { display:flex; align-items:center; gap:12px; }
+.ps-feat-icon {
+  width:34px; height:34px; border-radius:8px;
+  background:var(--green-l); color:var(--green);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0; transition:var(--transition-theme);
+}
+.ps-feat-text { font-size:0.84rem; color:var(--text-mid); transition:var(--transition-theme); }
+.ps-feat-text strong { color:var(--text); font-weight:600; }
+
+/* ═══════════════════════════════════════════
+   SELLER CARDS
+═══════════════════════════════════════════ */
+.sellers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+
+.scard {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; overflow:hidden;
+  transition:all .3s, background .35s, border-color .35s;
+  cursor:pointer; box-shadow:var(--shadow-sm);
+}
+.scard:hover { border-color:var(--green3); transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+
+.scard-img {
+  height:180px; position:relative; overflow:hidden;
+}
+.scard-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+.scard:hover .scard-img img { transform:scale(1.07); }
+.scard-img-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55),transparent 60%); }
+.scard-ends-overlay {
+  position:absolute; bottom:12px; left:12px;
+  font-size:0.68rem; font-weight:600;
+  background:rgba(0,0,0,0.6); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.8); padding:4px 10px; border-radius:5px;
+}
+.scard-ends-overlay strong { color:#ffd98e; }
+
+.scard-body { padding:20px; }
+.scard-name { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:700; color:var(--text); margin-bottom:8px; transition:var(--transition-theme); }
+.scard-bio { font-size:0.8rem; color:var(--text-mid); line-height:1.6; margin-bottom:16px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; transition:var(--transition-theme); }
+.scard-foot { display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid var(--border); transition:var(--transition-theme); }
+.scard-lots { font-size:0.73rem; color:var(--text-dim); }
+.scard-lots strong { font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--green); }
+.scard-link { font-size:0.75rem; font-weight:700; color:var(--green); text-decoration:none; text-transform:uppercase; letter-spacing:.05em; transition: gap .2s; display:flex;align-items:center;gap:4px; }
+.scard-link:hover { gap:7px; }
+
+/* ═══════════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════════ */
+.how-wrap {
+  background: var(--green);
+  padding: 88px 60px;
+  position:relative; overflow:hidden;
+  transition: var(--transition-theme);
+}
+[data-theme="dark"] .how-wrap { background: #152b1e; }
+.how-wrap::before,.how-wrap::after {
+  content:''; position:absolute; border-radius:50%;
+  background:rgba(255,255,255,0.04);
+}
+.how-wrap::before { width:500px;height:500px;top:-150px;right:-150px; }
+.how-wrap::after  { width:300px;height:300px;bottom:-100px;left:-80px; }
+
+.how-wrap .sec-hd { position:relative;z-index:1; }
+.how-wrap .sec-title { color:#fff; }
+.how-wrap .sec-title em { color:rgba(255,255,255,0.45); }
+
+.how-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; position:relative;z-index:1; }
+
+.hcard {
+  background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px; padding:30px 22px; transition:all .3s; position:relative;
+}
+.hcard:hover { background:rgba(255,255,255,0.12); transform:translateY(-4px); }
+.hcard-num {
+  font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:rgba(255,255,255,0.3);
+  margin-bottom:18px; display:flex; align-items:center; gap:8px; letter-spacing:.1em;
+}
+.hcard-num::after { content:'';flex:1;height:1px;background:rgba(255,255,255,0.1); }
+.hcard-icon { font-size:1.9rem; margin-bottom:14px; display:block; }
+.hcard-title { font-weight:700; font-size:0.97rem; color:#fff; margin-bottom:9px; }
+.hcard-text { font-size:0.8rem; color:rgba(255,255,255,0.5); line-height:1.65; }
+
+/* ═══════════════════════════════════════════
+   NEWS
+═══════════════════════════════════════════ */
+.news-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:20px; }
+
+.ncard {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; overflow:hidden;
+  transition:all .3s, background .35s, border-color .35s;
+  cursor:pointer; box-shadow:var(--shadow-sm);
+}
+.ncard:hover { border-color:var(--green3); transform:translateY(-3px); box-shadow:var(--shadow-md); }
+.ncard-img { position:relative; overflow:hidden; aspect-ratio:16/9; }
+.ncard.large .ncard-img { aspect-ratio:16/7; }
+.ncard-img img { width:100%;height:100%;object-fit:cover;display:block; transition:transform .5s; }
+.ncard:hover .ncard-img img { transform:scale(1.06); }
+.ncard-body { padding:18px 20px; }
+.ncard-tag { font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--green); margin-bottom:8px; transition:var(--transition-theme); }
+.ncard-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:700; color:var(--text); line-height:1.28; margin-bottom:8px; transition:var(--transition-theme); }
+.ncard.large .ncard-title { font-size:1.45rem; }
+.ncard-exc { font-size:0.79rem; color:var(--text-mid); line-height:1.6; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; transition:var(--transition-theme); }
+.ncard-date { font-family:'JetBrains Mono',monospace; font-size:0.66rem; color:var(--text-dim); margin-top:13px; transition:var(--transition-theme); }
+
+/* ═══════════════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════════════ */
+.newsletter {
+  background:var(--bg3); border-top:1px solid var(--border);
+  padding:72px 60px; display:flex; align-items:center; gap:72px;
+  transition:var(--transition-theme);
+}
+.nl-l { flex:1; }
+.nl-icon { font-size:2rem; margin-bottom:12px; }
+.nl-title { font-family:'Cormorant Garamond',serif; font-size:1.75rem; font-weight:700; color:var(--text); margin-bottom:6px; transition:var(--transition-theme); }
+.nl-sub { font-size:0.85rem; color:var(--text-mid); transition:var(--transition-theme); }
+.nl-form { flex:1; display:flex; gap:10px; }
+.nl-inp {
+  flex:1; border:1.5px solid var(--border2); background:var(--bg2);
+  border-radius:9px; padding:13px 18px;
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:0.9rem;
+  color:var(--text); outline:none; transition:border .2s,background .35s,color .35s;
+}
+.nl-inp:focus { border-color:var(--green); }
+.nl-inp::placeholder { color:var(--text-dim); }
+.btn-nl {
+  background:var(--green); color:#fff; border:none;
+  padding:13px 28px; border-radius:9px;
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:0.9rem; font-weight:700;
+  cursor:pointer; transition:all .2s; white-space:nowrap;
+}
+.btn-nl:hover { background:var(--green2); transform:translateY(-1px); box-shadow:0 6px 20px rgba(46,100,65,.3); }
+
+/* ═══════════════════════════════════════════
+   PARTNERS
+═══════════════════════════════════════════ */
+.partners {
+  background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  padding:26px 60px; display:flex; align-items:center; gap:28px;
+  transition:var(--transition-theme);
+}
+.partners-lbl {
+  font-size:0.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--text-dim); white-space:nowrap;
+  padding-right:16px; border-right:1px solid var(--border);
+  transition:var(--transition-theme);
+}
+.partners-list { display:flex; gap:9px; flex-wrap:wrap; }
+.ppill {
+  background:var(--bg3); border:1px solid var(--border); border-radius:20px;
+  padding:5px 14px; font-size:0.75rem; font-weight:500; color:var(--text-mid);
+  transition:all .2s,background .35s,border-color .35s,color .35s; cursor:default;
+}
+.ppill:hover { border-color:var(--green3); color:var(--green); background:var(--green-xl); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background:var(--footer-bg); color:var(--footer-text);
+  padding:64px 60px 36px; transition:var(--transition-theme);
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1.3fr; gap:48px; margin-bottom:48px; }
+.f-logo { font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:700; color:#fff; margin-bottom:14px; }
+.f-logo span { color:var(--amber); }
+.f-about { font-size:0.81rem; line-height:1.72; max-width:240px; margin-bottom:22px; }
+.f-socials { display:flex; gap:8px; }
+.f-soc {
+  width:34px; height:34px; border-radius:7px;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.45); font-size:0.78rem; font-weight:700;
+  cursor:pointer; text-decoration:none; transition:all .2s;
+}
+.f-soc:hover { background:rgba(255,255,255,0.14); color:#fff; }
+.f-col-t { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,0.85); margin-bottom:15px; }
+.f-links { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.f-links a { color:rgba(255,255,255,0.45); text-decoration:none; font-size:0.81rem; transition:color .2s; }
+.f-links a:hover { color:rgba(255,255,255,0.85); }
+.f-ci { display:flex; align-items:flex-start; gap:7px; font-size:0.79rem; line-height:1.5; margin-bottom:7px; }
+.f-ci-icon { opacity:.35; flex-shrink:0; margin-top:2px; }
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:24px; border-top:1px solid rgba(255,255,255,0.07);
+}
+.f-copy { font-size:0.74rem; color:rgba(255,255,255,0.25); }
+.f-pays { display:flex; gap:7px; }
+.f-pay {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09);
+  border-radius:4px; padding:4px 9px;
+  font-size:0.65rem; font-weight:600; letter-spacing:.04em; color:rgba(255,255,255,0.35);
+}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+.toast {
+  position:fixed; bottom:28px; right:28px;
+  background:var(--card); border:1.5px solid var(--green3);
+  border-radius:13px; padding:16px 20px;
+  display:flex; align-items:flex-start; gap:12px;
+  box-shadow:var(--shadow-lg); z-index:9999;
+  transform:translateX(130%); opacity:0;
+  transition:transform .45s cubic-bezier(0.34,1.56,0.64,1), opacity .35s, background .35s, border-color .35s;
+  max-width:290px;
+}
+.toast.show { transform:translateX(0); opacity:1; }
+.toast-icon { width:36px;height:36px;border-radius:8px;background:var(--green-l);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--transition-theme); }
+.toast-body strong { display:block;font-size:0.84rem;font-weight:700;color:var(--text);margin-bottom:2px;transition:var(--transition-theme); }
+.toast-body span { font-size:0.76rem;color:var(--text-mid);transition:var(--transition-theme); }
+
+/* ═══════════════════════════════════════════
+   SCROLL FADE
+═══════════════════════════════════════════ */
+.fade { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+.fade.in { opacity:1; transform:none; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width:1100px) {
+  .topbar,.nav-inner,.section,.how-wrap,.newsletter,.partners,footer { padding-left:24px;padding-right:24px; }
+  .hero-content { padding:0 24px; }
+  .hero-lot-float,.hero-scroll { display:none; }
+  .hero { min-height:80vh; }
+  .auctions-grid,.how-grid { grid-template-columns:repeat(2,1fr); }
+  .sellers-grid,.news-grid { grid-template-columns:1fr; }
+  .pigeon-showcase { grid-template-columns:1fr; }
+  .ps-img { height:320px; }
+  .ps-img::after { display:none; }
+  .ps-content { padding:48px 24px; }
+  .newsletter { flex-direction:column; gap:28px; }
+  .nl-form { width:100%; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:32px; }
+  .topbar-l { gap:12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon">🏆</div>
+  <div class="toast-body">
+    <strong>Bid Placed!</strong>
+    <span>You're now the highest bidder.</span>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-l">
+    <span>🌍 Worldwide Delivery</span>
+    <span>📞 +31 (0)6 44 23 25 09</span>
+    <span>✉️ info@pigeoncircle.com</span>
+  </div>
+  <div class="topbar-r">
+    <a href="#">FAQ</a>
+    <a href="#">Agents</a>
+    <a href="#">Contact</a>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">
+      ☀️ <span class="toggle-label-light">Light</span>
+      <div class="toggle-knob"></div>
+      <span class="toggle-label-dark">Dark</span> 🌙
+    </button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">
+        <img src="https://images.unsplash.com/photo-1580980407668-6bb45a674180?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pigeon" onerror="this.style.display='none';this.parentElement.textContent='🕊️'">
+      </div>
+      <span class="logo-text">Pigeon<span>Circle</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#auctions">Auctions</a></li>
+      <li><a href="#sellers">Fanciers</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <div class="nav-cart">🛒<span class="cart-badge">2</span></div>
+      <button class="btn-ghost-nav">Login</button>
+      <button class="btn-primary-nav">Register Free</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="live-dot"></span> 12 Live Auctions Active Now</div>
+    <h1 class="hero-title">
+      Bid on the <em>World's Finest</em><br>Racing Pigeons
+    </h1>
+    <p class="hero-sub">
+      PigeonCircle connects elite fanciers across 42+ countries. Discover championship bloodlines, compete in live auctions, and have your champion delivered to your loft.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-hero-primary" onclick="document.getElementById('auctions').scrollIntoView({behavior:'smooth'})">Browse Live Auctions →</button>
+      <button class="btn-hero-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How It Works</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">4,200+</div><div class="hstat-l">Pigeons Sold</div></div>
+      <div class="hstat"><div class="hstat-n">98</div><div class="hstat-l">Top Fanciers</div></div>
+      <div class="hstat"><div class="hstat-n">42</div><div class="hstat-l">Countries</div></div>
+      <div class="hstat"><div class="hstat-n">€2.4M+</div><div class="hstat-l">Total Bids</div></div>
+    </div>
+  </div>
+
+  <!-- floating lot card -->
+  <div class="hero-lot-float">
+    <div class="hlf-img">
+      <img src="https://images.unsplash.com/photo-1680531896673-579933d29dd6?w=600&q=80&auto=format&fit=crop&crop=top" alt="Racing Pigeon" onerror="this.style.display='none'">
+      <div class="hlf-img-overlay"></div>
+      <div class="hlf-badges">
+        <span class="hbadge hbadge-feat">⭐ Top Lot</span>
+        <span class="hbadge hbadge-live">LIVE</span>
+      </div>
+    </div>
+    <div class="hlf-body">
+      <div class="hlf-id">LOT · NL24-8611948</div>
+      <div class="hlf-name">Gertjan Rigter</div>
+      <p class="hlf-desc">Best Int'l Perpignan 2023–24 · 2nd Extreme Marathon 2024</p>
+      <div class="hlf-meta">
+        <div class="hlf-box"><div class="hlf-lbl">Current Bid</div><div class="hlf-val">€ 1,850</div></div>
+        <div class="hlf-box"><div class="hlf-lbl">Total Bids</div><div class="hlf-val">23</div></div>
+      </div>
+      <div class="hlf-countdown">
+        <div class="hlf-cd"><span class="hlf-cdn">10</span><span class="hlf-cdl">Days</span></div>
+        <div class="hlf-cd"><span class="hlf-cdn" id="cdh">09</span><span class="hlf-cdl">Hrs</span></div>
+        <div class="hlf-cd"><span class="hlf-cdn" id="cdm">32</span><span class="hlf-cdl">Min</span></div>
+        <div class="hlf-cd"><span class="hlf-cdn" id="cds">47</span><span class="hlf-cdl">Sec</span></div>
+      </div>
+      <div class="hlf-bid-row">
+        <input class="hlf-inp" type="text" placeholder="€ Enter bid…" id="bidInput">
+        <button class="hlf-bid-btn" onclick="placeBid()">Bid</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to Explore
+  </div>
+</section>
+
+<!-- ══════════════ AUCTIONS ══════════════ -->
+<section class="section" id="auctions">
+  <div class="sec-hd">
+    <div>
+      <h2 class="sec-title">Current <em>Highest Bids</em></h2>
+      <p class="sec-sub">Updated in real-time — place your bid before time runs out</p>
+    </div>
+    <a href="#" class="sec-all">All Auctions →</a>
+  </div>
+  <div class="auctions-grid">
+
+    <div class="acard fade">
+      <div class="acard-img">
+        <img src="https://images.unsplash.com/photo-1731973075017-48b4006ecb4c?w=400&h=300&q=80&auto=format&fit=crop&crop=center" alt="Racing Pigeon" onerror="this.style.background='var(--green-l)';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';this.textContent='🕊️'">
+        <div class="acard-img-overlay"></div>
+        <span class="acard-rank">#01</span>
+        <span class="acard-timer">⏱ 10d 9h left</span>
+      </div>
+      <div class="acard-body">
+        <div class="acard-id">NL24-8611948</div>
+        <div class="acard-name">Gertjan Rigter — Champion</div>
+        <div class="acard-foot">
+          <div><div class="acard-price-lbl">Top Bid</div><div class="acard-price">€ 1,850</div></div>
+          <div class="acard-bids">Bids<br><strong>23</strong></div>
+        </div>
+        <button class="acard-btn" onclick="showToast()">Bid Now</button>
+      </div>
+    </div>
+
+    <div class="acard fade">
+      <div class="acard-img">
+        <img src="https://images.unsplash.com/photo-1628092876579-ac8349c0fe0a?w=400&h=400&q=80&auto=format&fit=crop&crop=center" alt="Racing Pigeon" onerror="this.style.background='var(--green-l)';this.textContent='🐦'">
+        <div class="acard-img-overlay"></div>
+        <span class="acard-rank">#02</span>
+        <span class="acard-timer">⏱ 3d 5h left</span>
+      </div>
+      <div class="acard-body">
+        <div class="acard-id">NL23-9013444</div>
+        <div class="acard-name">Twan Bongers — Superklamper</div>
+        <div class="acard-foot">
+          <div><div class="acard-price-lbl">Top Bid</div><div class="acard-price">€ 2,400</div></div>
+          <div class="acard-bids">Bids<br><strong>41</strong></div>
+        </div>
+        <button class="acard-btn" onclick="showToast()">Bid Now</button>
+      </div>
+    </div>
+
+    <div class="acard fade">
+      <div class="acard-img">
+        <img src="https://images.unsplash.com/photo-1604391637375-978a794e55b8?w=400&h=400&q=80&auto=format&fit=crop&crop=entropy" alt="Racing Pigeon" onerror="this.style.background='var(--green-l)';this.textContent='🦅'">
+        <div class="acard-img-overlay"></div>
+        <span class="acard-rank">#03</span>
+        <span class="acard-timer urgent">⏱ 1h 22m left</span>
+      </div>
+      <div class="acard-body">
+        <div class="acard-id">NL21-1025268</div>
+        <div class="acard-name">Exclusive Marathon — Gold Label</div>
+        <div class="acard-foot">
+          <div><div class="acard-price-lbl">Top Bid</div><div class="acard-price">€ 3,100</div></div>
+          <div class="acard-bids">Bids<br><strong>67</strong></div>
+        </div>
+        <button class="acard-btn" onclick="showToast()">Bid Now</button>
+      </div>
+    </div>
+
+    <div class="acard fade">
+      <div class="acard-img">
+        <img src="https://images.unsplash.com/photo-1763055139109-377e48ec2958?w=400&h=400&q=80&auto=format&fit=crop&crop=center" alt="Pigeon" onerror="this.style.background='var(--green-l)';this.textContent='🕊️'">
+        <div class="acard-img-overlay"></div>
+        <span class="acard-rank">#09</span>
+        <span class="acard-timer">⏱ 7d 12h left</span>
+      </div>
+      <div class="acard-body">
+        <div class="acard-id">NL25-1156087</div>
+        <div class="acard-name">International Perpignan — Class A</div>
+        <div class="acard-foot">
+          <div><div class="acard-price-lbl">Top Bid</div><div class="acard-price">€ 975</div></div>
+          <div class="acard-bids">Bids<br><strong>12</strong></div>
+        </div>
+        <button class="acard-btn" onclick="showToast()">Bid Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ PIGEON SHOWCASE ══════════════ -->
+<div class="pigeon-showcase">
+  <div class="ps-img">
+    <img src="https://images.unsplash.com/photo-1589810007796-1bf48a9a0889?q=85&auto=format&fit=crop&crop=center" alt="Champion Racing Pigeon" onerror="this.style.background='var(--green-l)'">
+  </div>
+  <div class="ps-content">
+    <div class="ps-tag">🕊️ About PigeonCircle</div>
+    <h2 class="ps-title">Where <em>Champions</em><br>Find New Homes</h2>
+    <p class="ps-desc">We are passionate fanciers who built the platform we always wanted. Every two weeks, a curated selection of the world's finest racing pigeons goes live — sourced exclusively from verified top-loft breeders.</p>
+    <div class="ps-feats">
+      <div class="ps-feat">
+        <div class="ps-feat-icon">✅</div>
+        <div class="ps-feat-text"><strong>Verified Bloodlines</strong> — Every pigeon comes with documented pedigree and ring certificates.</div>
+      </div>
+      <div class="ps-feat">
+        <div class="ps-feat-icon">🌐</div>
+        <div class="ps-feat-text"><strong>Global Network</strong> — 42 countries, 98 elite fanciers, one trusted marketplace.</div>
+      </div>
+      <div class="ps-feat">
+        <div class="ps-feat-icon">📦</div>
+        <div class="ps-feat-text"><strong>Safe Transport</strong> — Full logistics coordination from breeder loft to yours, worldwide.</div>
+      </div>
+    </div>
+    <button class="btn-hero-primary" style="width:fit-content" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">Learn How It Works →</button>
+  </div>
+</div>
+
+<!-- ══════════════ FANCIERS ══════════════ -->
+<section class="section alt" id="sellers">
+  <div class="sec-hd">
+    <div>
+      <h2 class="sec-title">Featured <em>Fanciers</em></h2>
+      <p class="sec-sub">Active auctions from the world's elite breeders</p>
+    </div>
+    <a href="#" class="sec-all">All Fanciers →</a>
+  </div>
+  <div class="sellers-grid">
+
+    <div class="scard fade">
+      <div class="scard-img">
+        <img src="https://images.unsplash.com/photo-1731973075017-48b4006ecb4c?w=400&h=300&q=80&auto=format&fit=crop&crop=center" alt="Pigeon loft" onerror="this.style.background='var(--green-l)'">
+        <div class="scard-img-overlay"></div>
+        <span class="scard-ends-overlay">Ends <strong>March 28, 2026</strong></span>
+      </div>
+      <div class="scard-body">
+        <div class="scard-name">Gertjan Rigter</div>
+        <p class="scard-bio">Best Int'l Perpignan 2023–2024 · 2nd International Extreme Marathon 2024. The finest Dutch marathon loft.</p>
+        <div class="scard-foot">
+          <div class="scard-lots">Lots: <strong>8</strong></div>
+          <a href="#" class="scard-link">View Auction →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scard fade">
+      <div class="scard-img">
+        <img src="https://images.unsplash.com/photo-1628092876579-ac8349c0fe0a?w=400&h=400&q=80&auto=format&fit=crop&crop=center" alt="Pigeon" onerror="this.style.background='var(--green-l)'">
+        <div class="scard-img-overlay"></div>
+        <span class="scard-ends-overlay">Ends <strong>March 21, 2026</strong></span>
+      </div>
+      <div class="scard-body">
+        <div class="scard-name">Twan Bongers</div>
+        <p class="scard-bio">Superklamper × Zwart Goud × Jan Aarden — 1st International Perpignan. Legendary breeding programme.</p>
+        <div class="scard-foot">
+          <div class="scard-lots">Lots: <strong>14</strong></div>
+          <a href="#" class="scard-link">View Auction →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scard fade">
+      <div class="scard-img">
+        <img src="https://images.unsplash.com/photo-1763055139109-377e48ec2958?w=400&h=400&q=80&auto=format&fit=crop&crop=center" alt="Pigeon" onerror="this.style.background='var(--green-l)'">
+        <div class="scard-img-overlay"></div>
+        <span class="scard-ends-overlay">Ends <strong>March 21, 2026</strong></span>
+      </div>
+      <div class="scard-body">
+        <div class="scard-name">Exclusive Marathon Pigeons</div>
+        <p class="scard-bio">Curated gold-label specimens from various top Marathon fanciers, with verified pedigree and racing history.</p>
+        <div class="scard-foot">
+          <div class="scard-lots">Lots: <strong>22</strong></div>
+          <a href="#" class="scard-link">View Auction →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<div class="how-wrap" id="how">
+  <div class="sec-hd">
+    <h2 class="sec-title">How It <em>Works</em></h2>
+  </div>
+  <div class="how-grid">
+    <div class="hcard fade">
+      <div class="hcard-num">STEP 01</div>
+      <span class="hcard-icon">📝</span>
+      <div class="hcard-title">Create an Account</div>
+      <p class="hcard-text">Register free in minutes. Verify your identity and unlock access to all live auctions and fancier profiles across the globe.</p>
+    </div>
+    <div class="hcard fade">
+      <div class="hcard-num">STEP 02</div>
+      <span class="hcard-icon">🔍</span>
+      <div class="hcard-title">Browse & Discover</div>
+      <p class="hcard-text">Explore hundreds of pigeons from top lofts. Filter by bloodline, country, price range, and auction close date to find your perfect match.</p>
+    </div>
+    <div class="hcard fade">
+      <div class="hcard-num">STEP 03</div>
+      <span class="hcard-icon">💶</span>
+      <div class="hcard-title">Place Your Bid</div>
+      <p class="hcard-text">Enter your maximum bid securely. Our smart proxy system bids on your behalf up to your limit — no need to stay glued to the screen.</p>
+    </div>
+    <div class="hcard fade">
+      <div class="hcard-num">STEP 04</div>
+      <span class="hcard-icon">📦</span>
+      <div class="hcard-title">Receive Your Champion</div>
+      <p class="hcard-text">Win and we arrange everything: safe, certified transport from the breeder's loft directly to yours, anywhere in the world.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ NEWS ══════════════ -->
+<section class="section alt" id="news">
+  <div class="sec-hd">
+    <div>
+      <h2 class="sec-title">Latest <em>News</em></h2>
+      <p class="sec-sub">Announcements, new listings and race results</p>
+    </div>
+    <a href="#" class="sec-all">All News →</a>
+  </div>
+  <div class="news-grid">
+
+    <div class="ncard large fade">
+      <div class="ncard-img">
+        <img src="https://images.unsplash.com/photo-1669718351915-7e68486de08d?w=700&h=380&q=80&auto=format&fit=crop" alt="Champions" onerror="this.style.background='var(--green-l)'">
+      </div>
+      <div class="ncard-body">
+        <div class="ncard-tag">📢 Announcement</div>
+        <div class="ncard-title">PigeonCircle Champions League 2026–2027: All Participants Announced</div>
+        <p class="ncard-exc">We are proud to reveal the full lineup of the inaugural Champions League, featuring the world's finest marathon fanciers across multiple international stages.</p>
+        <div class="ncard-date">5 December 2025</div>
+      </div>
+    </div>
+
+    <div class="ncard fade">
+      <div class="ncard-img">
+        <img src="https://images.unsplash.com/photo-1767579587901-540d1dfe658b?w=400&h=225&q=80&auto=format&fit=crop" alt="Pigeon" onerror="this.style.background='var(--green-l)'">
+      </div>
+      <div class="ncard-body">
+        <div class="ncard-tag">📢 Update</div>
+        <div class="ncard-title">Champions League 2026–27: Registration Now Closed</div>
+        <p class="ncard-exc">The club of 100 is full. Thank you to all fanciers who enrolled in this historic first season.</p>
+        <div class="ncard-date">30 October 2025</div>
+      </div>
+    </div>
+
+    <div class="ncard fade">
+      <div class="ncard-img">
+        <img src="https://images.unsplash.com/photo-1643147225763-69a6b3130ec7?w=400&h=225&q=80&auto=format&fit=crop" alt="Pigeon" onerror="this.style.background='var(--green-l)'">
+      </div>
+      <div class="ncard-body">
+        <div class="ncard-tag">🐦 New Listing</div>
+        <div class="ncard-title">NL25-1309291 Now Live in Auction Catalogue</div>
+        <p class="ncard-exc">A new elite specimen from our top-rated marathon breeder is now accepting bids from €250.</p>
+        <div class="ncard-date">22 October 2025</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ NEWSLETTER ══════════════ -->
+<div class="newsletter">
+  <div class="nl-l">
+    <div class="nl-icon">✉️</div>
+    <div class="nl-title">Stay Up to Date</div>
+    <p class="nl-sub">Never miss a new auction, top fancier listing, or championship result.</p>
+  </div>
+  <div class="nl-form">
+    <input class="nl-inp" type="email" placeholder="your@email.com">
+    <button class="btn-nl">Subscribe</button>
+  </div>
+</div>
+
+<!-- ══════════════ PARTNERS ══════════════ -->
+<div class="partners">
+  <div class="partners-lbl">Our Partners</div>
+  <div class="partners-list">
+    <div class="ppill">Duivenlogistiek</div>
+    <div class="ppill">Int'l Pigeon Photography</div>
+    <div class="ppill">HDV Koerier</div>
+    <div class="ppill">Duivendirect</div>
+    <div class="ppill">Duivenvervoer</div>
+    <div class="ppill">Piata De Porumbei</div>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">Pigeon<span>Circle</span></div>
+      <p class="f-about">The world's leading online auction platform for racing pigeons — connecting elite fanciers across 42+ countries since 2017.</p>
+      <div class="f-socials">
+        <a href="#" class="f-soc">fb</a>
+        <a href="#" class="f-soc">ig</a>
+        <a href="#" class="f-soc">wa</a>
+        <a href="#" class="f-soc">wc</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-t">Navigation</div>
+      <ul class="f-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Auctions</a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Fixed Sales</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-t">Your Account</div>
+      <ul class="f-links">
+        <li><a href="#">My Account</a></li>
+        <li><a href="#">Order Tracking</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Delivery Protocol</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-t">Contact Us</div>
+      <div class="f-ci"><span class="f-ci-icon">📍</span><span>Netherlands</span></div>
+      <div class="f-ci"><span class="f-ci-icon">✉️</span><span>info@pigeoncircle.com</span></div>
+      <div class="f-ci"><span class="f-ci-icon">📞</span><span>+31 (0)6 44 23 25 09</span></div>
+      <div style="margin-top:18px">
+        <div class="f-col-t">Bank Details</div>
+        <div class="f-ci"><span>IBAN: XXXX-XXXX</span></div>
+        <div class="f-ci"><span>BIC: XX-XX-XX</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2024–2026 PigeonCircle. All rights reserved.</div>
+    <div class="f-pays">
+      <span class="f-pay">iDEAL</span>
+      <span class="f-pay">PayPal</span>
+      <span class="f-pay">MasterCard</span>
+      <span class="f-pay">Maestro</span>
+      <span class="f-pay">VISA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Theme Toggle ── */
+function toggleTheme() {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === 'light' ? 'dark' : 'light';
+  localStorage.setItem('pc-theme', html.dataset.theme);
+}
+// Restore saved theme
+(function() {
+  const saved = localStorage.getItem('pc-theme');
+  if (saved) document.documentElement.dataset.theme = saved;
+})();
+
+/* ── Countdown ── */
+function tick() {
+  const now = new Date();
+  document.getElementById('cds').textContent = String(59 - now.getSeconds()).padStart(2,'0');
+  document.getElementById('cdm').textContent = String(59 - now.getMinutes() % 60).padStart(2,'0');
+  document.getElementById('cdh').textContent = String((23 - now.getHours()) % 24).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+/* ── Toast ── */
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+function placeBid() {
+  if (document.getElementById('bidInput').value.trim()) {
+    showToast();
+    document.getElementById('bidInput').value = '';
+  }
+}
+
+/* ── Scroll Fade-In ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 65);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
